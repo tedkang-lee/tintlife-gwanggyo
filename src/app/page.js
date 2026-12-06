@@ -346,6 +346,12 @@ function StructuredData() {
       addressRegion: '경기도',
       addressCountry: 'KR',
     },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: config.branch.openingHours.days,
+      opens: config.branch.openingHours.opens,
+      closes: config.branch.openingHours.closes,
+    },
     sameAs: [config.links.blog, config.links.instagram, 'https://litt.ly/tintlife'].filter(Boolean),
     potentialAction: { '@type': 'ReserveAction', target: config.links.booking },
     makesOffer: config.pricing.flatMap((c) =>

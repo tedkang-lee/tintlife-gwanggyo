@@ -14,8 +14,12 @@ export default function ReviewsSection({ reviews, blogUrl }) {
   return (
     <div>
       {reviews.length === 0 ? (
-        <p className="text-center text-deep-brown/40 text-sm py-12">
-          등록된 후기가 없습니다.
+        <p className="text-center text-deep-brown/60 text-sm py-12">
+          고객 후기는{' '}
+          <a href={blogUrl} target="_blank" rel="noopener noreferrer" className="text-gold underline">
+            틴트라이프 블로그
+          </a>
+          에서 보실 수 있습니다.
         </p>
       ) : (
         <>

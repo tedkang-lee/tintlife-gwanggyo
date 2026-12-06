@@ -57,13 +57,13 @@ export default function HeroVideo() {
             >
               {slide.eyebrow}
             </p>
-            <h1
+            <p
               className={`font-serif text-4xl sm:text-5xl md:text-[3.75rem] font-bold leading-[1.4] tracking-[0.05em] whitespace-pre-line mb-6 transition-all duration-700 delay-300 ${
                 i === current ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
             >
               {slide.title}
-            </h1>
+            </p>
             <p
               className={`text-white/75 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-10 max-w-md transition-all duration-700 delay-400 ${
                 i === current ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -94,6 +94,11 @@ export default function HeroVideo() {
           </div>
         </div>
       ))}
+
+      {/* 페이지 대표 제목 (H1은 페이지에 하나) */}
+      <h1 className="absolute top-24 sm:top-28 left-0 right-0 z-20 text-center text-white/80 text-xs sm:text-sm tracking-[0.15em] px-5">
+        {config.seo.h1}
+      </h1>
 
       {/* 슬라이드 인디케이터 */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-20">

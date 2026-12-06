@@ -180,7 +180,9 @@ function Location() {
                 <dd className="text-deep-brown/70 text-sm leading-relaxed">
                   {config.branch.hours}
                   <br />
-                  <span className="text-red-400/80 text-xs mt-0.5 block">{config.branch.closedDay}</span>
+                  {config.branch.closedDay && (
+                    <span className="text-red-400/80 text-xs mt-0.5 block">{config.branch.closedDay}</span>
+                  )}
                 </dd>
               </div>
             </dl>
@@ -323,6 +325,47 @@ function CTABar() {
 }
 
 /* ─────────────────────────────────────────
+   구조화 데이터 (schema.org HairSalon)
+   화면에 보이는 정보와 같은 값만 넣습니다.
+───────────────────────────────────────── */
+function StructuredData() {
+  const prices = config.pricing.flatMap((c) => c.items.map((i) => i.price))
+  const won = (n) => `₩${n.toLocaleString('ko-KR')}`
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'HairSalon',
+    name: config.branch.fullName,
+    alternateName: [config.brand.name, config.brand.nameEn],
+    description: config.seo.description,
+    telephone: config.branch.phone,
+    priceRange: `${won(Math.min(...prices))}~${won(Math.max(...prices))}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '대학1로8번길 76, 101호',
+      addressLocality: '수원시 영통구',
+      addressRegion: '경기도',
+      addressCountry: 'KR',
+    },
+    sameAs: [config.links.blog, config.links.instagram, 'https://litt.ly/tintlife'].filter(Boolean),
+    potentialAction: { '@type': 'ReserveAction', target: config.links.booking },
+    makesOffer: config.pricing.flatMap((c) =>
+      c.items.map((i) => ({
+        '@type': 'Offer',
+        name: `${c.category} ${i.name} (${i.desc})`,
+        price: String(i.price),
+        priceCurrency: 'KRW',
+      }))
+    ),
+  }
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  )
+}
+
+/* ─────────────────────────────────────────
    메인 페이지
 ───────────────────────────────────────── */
 export default async function Home() {
@@ -331,6 +374,7 @@ export default async function Home() {
 
   return (
     <>
+      <StructuredData />
       <Navbar />
       <main className="pb-[56px] md:pb-0">
         <HeroVideo />

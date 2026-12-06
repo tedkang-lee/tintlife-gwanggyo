@@ -15,7 +15,7 @@ const branchConfig = {
   branch: {
     name: '수원광교 본점',
     fullName: '틴트라이프 수원광교 본점',
-    phone: '0507-1432-0329',
+    phone: '070-7537-0199',
     address: '경기 수원시 영통구 대학1로8번길 76 1층',
     hours: '09:00 ~ 18:00',
   },

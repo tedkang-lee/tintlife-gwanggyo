@@ -40,7 +40,9 @@ const branchConfig = {
   links: {
     booking: 'https://booking.naver.com/booking/13/bizes/480522',
     blog: 'https://blog.naver.com/tintlife',
-    instagram: 'https://www.instagram.com/tint.life',
+    instagram: 'https://www.instagram.com/tint.life/',
+    youtube: 'https://www.youtube.com/@tintlife.official',
+    tiktok: 'https://www.tiktok.com/@tintlife_korea',
     kakao: '',
   },
 

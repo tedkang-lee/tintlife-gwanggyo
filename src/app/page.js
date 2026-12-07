@@ -270,6 +270,24 @@ function Footer() {
                   네이버 블로그
                 </a>
               </li>
+              {[
+                { href: config.links.instagram, label: '인스타그램' },
+                { href: config.links.youtube, label: '유튜브' },
+                { href: config.links.tiktok, label: '틱톡' },
+              ]
+                .filter((l) => l.href)
+                .map((l) => (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm hover:text-gold transition-colors duration-200"
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
               <li>
                 <a
                   href="https://litt.ly/tintlife"
@@ -341,7 +359,7 @@ function StructuredData() {
     priceRange: `${won(Math.min(...prices))}~${won(Math.max(...prices))}`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '대학1로8번길 76, 101호',
+      streetAddress: config.branch.streetAddress,
       addressLocality: '수원시 영통구',
       addressRegion: '경기도',
       addressCountry: 'KR',
@@ -352,7 +370,7 @@ function StructuredData() {
       opens: config.branch.openingHours.opens,
       closes: config.branch.openingHours.closes,
     },
-    sameAs: [config.links.blog, config.links.instagram, 'https://litt.ly/tintlife'].filter(Boolean),
+    sameAs: [config.links.blog, config.links.instagram, config.links.youtube, config.links.tiktok, 'https://litt.ly/tintlife'].filter(Boolean),
     potentialAction: { '@type': 'ReserveAction', target: config.links.booking },
     makesOffer: config.pricing.flatMap((c) =>
       c.items.map((i) => ({

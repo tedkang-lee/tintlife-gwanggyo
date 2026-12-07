@@ -341,7 +341,7 @@ function StructuredData() {
     priceRange: `${won(Math.min(...prices))}~${won(Math.max(...prices))}`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '대학1로8번길 76, 101호',
+      streetAddress: config.branch.streetAddress,
       addressLocality: '수원시 영통구',
       addressRegion: '경기도',
       addressCountry: 'KR',
